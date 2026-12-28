@@ -2,7 +2,8 @@
 
 Open-hardware Ball-Toroid engine with magnetic bridge, Fibonacci gear, and vacuum mantle.
 
-![Concept cutaway](docs/media/cutaway.jpg)
+![Concept cutaway – magnetic field and contact zones](docs/media/cutaway-field.jpg)
+![Concept cutaway – vacuum and AMB zones](docs/media/cutaway-zones.jpg)
 
 ## Key Specifications
 - 8 × 60 mm spherical pistons
@@ -14,19 +15,19 @@ Open-hardware Ball-Toroid engine with magnetic bridge, Fibonacci gear, and vacuu
 - Vacuum mantle: 0.50–0.55 bar
 - AMB air gap: 0.40–0.60 mm
 
-## Functions
+## Visual Blueprint
 
 ### Torus Zone
-Eight spherical pistons travel in a closed toroidal track. Combustion or expansion events drive the balls tangentially. The geometry is balanced at 45° spacing.
+Eight spherical pistons travel in a closed toroidal track. Expansion events drive the balls tangentially. Geometry is balanced at 45° spacing. Tangential speed at 4500 rpm ≈ 93 m/s.
 
 ### Magnetic Bridge (AMB)
-Active magnetic bearings hold the central shaft with a 0.40–0.60 mm air gap. Hard trip below 0.30 mm. The bridge transfers power from the torus to the planetary gear without mechanical contact in the cold zone.
+Active magnetic bearings hold the central shaft with a 0.40–0.60 mm air gap. Hard trip below 0.30 mm. Power transfers from the torus to the planetary gear without mechanical contact in the cold zone. Model flux density ≈ 0.5 T.
 
 ### Vacuum Mantle
-A dry-sump style housing maintains 0.50–0.55 bar absolute in the gear and bearing volume. Demand-controlled vacuum pump (hysteresis 3000/2800 rpm) reduces windage. Relief valve and pressure transducers are standard.
+Dry-sump style housing maintains 0.50–0.55 bar absolute in the gear and bearing volume. Demand-controlled vacuum pump (hysteresis 3000/2800 rpm) reduces windage. Relief valve and pressure transducers are standard.
 
 ### Fibonacci Planetary Gear
-Sun 21 / planets 13 / ring 34 gives ratio ≈ 1.615. Output shaft runs at ≈ 2786 rpm for 4500 rpm ball speed. Approximates golden-ratio load distribution.
+Sun 21 / planets 13 / ring 34 gives ratio ≈ 1.615. Output shaft runs at ≈ 2786 rpm for 4500 rpm ball speed. Approximates golden-ratio load distribution. Output torque ≈ 343 Nm.
 
 ### Control & Evaluation
 - Vacuum: RPM_ON = 3000, RPM_OFF = 2800
@@ -43,9 +44,10 @@ Sun 21 / planets 13 / ring 34 gives ratio ≈ 1.615. Output shaft runs at ≈ 27
 Auxiliaries (vacuum + cooling) add 2–3 kW. Total system efficiency target 86–87 %.
 
 ## Media
-- Slow-motion cutaway: `docs/media/zFnvb.mp4`
-- 4× speed cutaway: `docs/media/RPeJp.mp4`
-- Static cutaway image: `docs/media/cutaway.jpg`
+- Field cutaway: `docs/media/cutaway-field.jpg`
+- Zone cutaway: `docs/media/cutaway-zones.jpg`
+- Slow-motion: `docs/media/zFnvb.mp4`
+- 4× speed: `docs/media/RPeJp.mp4`
 
 ## Files
 - `docs/Ball_Toroid_Physics_Summary.md` – Physics summary
