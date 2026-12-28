@@ -1,70 +1,105 @@
 # 100 kW Ball-Toroid Engine
 
-Open-hardware Ball-Toroid engine with magnetic bridge, Fibonacci gear, and vacuum mantle.
+Open-hardware toroidal engine with spherical pistons, magnetic bridge, Fibonacci planetary gear, and vacuum mantle.  
+**Rev. v1.2.3-OHW** | CERN-OHL-S v2 / MIT / CC-BY-SA 4.0
 
-![Concept cutaway – magnetic field and contact zones](docs/media/cutaway-field.jpg)
-![Concept cutaway – vacuum and AMB zones](docs/media/cutaway-zones.jpg)
-![Hertzian contact zones](docs/media/hertz-contact.jpg)
-![Vacuum mantle and AMB](docs/media/vacuum-amb.jpg)
-![Fibonacci planetary gear](docs/media/fibonacci-gear.jpg)
+```
+        8 × Ø60 mm Si₃N₄
+       ┌────────────────────┐
+       │   ○ ○ ○ ○ ○ ○ ○ ○   │   Torus track  R = 0.198 m
+       │      ┌──────┐     │
+       │      │ 21/13│     │   Fibonacci planetary
+       │      └──────┘     │
+       │   AMB  0.40–0.60 mm   │
+       └────────────────────┘
+          Vacuum 0.50–0.55 bar
+```
+
+## Status
+
+| Layer | State | Notes |
+|-------|-------|-------|
+| Geometry & kinematics | Verified | 8 × 45°, 21/13, 2786 rpm |
+| Control logic | Implemented | v1.2.3 hysteresis + hard trip |
+| Hertz contact | [B2] | Needs FEM lock of k_c |
+| Total efficiency | [B2] | Requires measured P_in,total |
+| AMB dynamics | [B2] | Linear model pending validation |
 
 ## Key Specifications
-- 8 × 60 mm spherical pistons
-- 45° spacing
-- Torus radius: 0.198 m
-- Gear ratio: 21/13 ≈ 1.615
-- Output: 100 kW at ≈ 2786 rpm
-- Total efficiency: 86–87 %
-- Vacuum mantle: 0.50–0.55 bar
-- AMB air gap: 0.40–0.60 mm
 
-## Visual Blueprint
+- 8 × 60 mm Si₃N₄ spherical pistons, 45° spacing
+- Torus radius R = 0.198 m
+- Ball speed 4500 rpm → v ≈ 93.3 m/s
+- Gear 21/13 ≈ 1.615 → output ≈ 2786 rpm, ≈ 343 Nm @ 100 kW
+- Vacuum mantle 0.50–0.55 bar
+- AMB air gap 0.40–0.60 mm (hard trip < 0.30 mm)
 
-### Torus Zone
-Eight spherical pistons travel in a closed toroidal track. Expansion events drive the balls tangentially. Geometry is balanced at 45° spacing. Tangential speed at 4500 rpm ≈ 93 m/s.
+## Visual Reference
 
-### Magnetic Bridge (AMB)
-Active magnetic bearings hold the central shaft with a 0.40–0.60 mm air gap. Hard trip below 0.30 mm. Power transfers from the torus to the planetary gear without mechanical contact in the cold zone. Model flux density ≈ 0.5 T.
+![Magnetic field and contact zones](docs/media/cutaway-field.jpg)
+![Vacuum and AMB zones](docs/media/cutaway-zones.jpg)
+![Hertzian contact](docs/media/hertz-contact.jpg)
+![Vacuum mantle + AMB](docs/media/vacuum-amb.jpg)
+![Fibonacci planetary gear](docs/media/fibonacci-gear.jpg)
 
-### Vacuum Mantle
-Dry-sump style housing maintains 0.50–0.55 bar absolute in the gear and bearing volume. Demand-controlled vacuum pump (hysteresis 3000/2800 rpm) reduces windage. Relief valve and pressure transducers are standard.
+## Functional Zones
 
-### Fibonacci Planetary Gear
-Sun 21 / planets 13 / ring 34 gives ratio ≈ 1.615. Output shaft runs at ≈ 2786 rpm for 4500 rpm ball speed. Approximates golden-ratio load distribution. Output torque ≈ 343 Nm.
+**Torus** — Closed track. Expansion drives eight balanced balls. Perfect static balance at equal mass and 45° phasing.
 
-### Hertz Contact
-Rainbow pressure ellipses show peak contact stress between ball and track. Lower conformity and AMB unloading reduce peak pressure.
+**AMB Bridge** — Non-contact power transfer. Linear model F = k_x x + k_i i. Cold zone separated from hot torus.
 
-### Control & Evaluation
-- Vacuum: RPM_ON = 3000, RPM_OFF = 2800
-- Fault mask (6 bits): gap, current, temperature, pressure, vibration, χ₁₇₆₆
-- 3→6→9→12 cycle for observation, measurement, test, and feedback
+**Vacuum Mantle** — 0.50–0.55 bar absolute. Continuum/transition regime (not high vacuum). Demand-controlled pump with 200 rpm hysteresis.
 
-## Power Chain (internal)
-| Stage | Power |
-|-------|-------|
-| Torus | 104.0 kW |
-| AMB Bridge | 102.5 kW |
-| Output Shaft | 100.0 kW |
+**Fibonacci Gear** — 21/13 ratio. Profile shift required on 13T to avoid undercut. Approximates golden-ratio load share.
 
-Auxiliaries (vacuum + cooling) add 2–3 kW. Total system efficiency target 86–87 %.
+## Control (v1.2.3)
 
-## Media
-- Field cutaway: `docs/media/cutaway-field.jpg`
-- Zone cutaway: `docs/media/cutaway-zones.jpg`
-- Hertz contact: `docs/media/hertz-contact.jpg`
-- Vacuum + AMB: `docs/media/vacuum-amb.jpg`
-- Fibonacci gear: `docs/media/fibonacci-gear.jpg`
-- Slow-motion: `docs/media/zFnvb.mp4`
-- 4× speed: `docs/media/RPeJp.mp4`
+```
+RPM_ON  = 3000
+RPM_OFF = 2800
+```
+
+- 3-point median + EMA (α = 0.2)
+- Hard trip on raw gap_raw_mm < 0.30 mm
+- Fault mask (6 bits): GAP_LOW, I_PEAK_HIGH, T_COIL_HIGH, P_MANTEL_HI, VIB_HIGH, CHI_1766
+- CSV logging every cycle
+
+## 3 → 6 → 9 → 12 Evaluation
+
+| Stage | Action | Criterion |
+|-------|--------|-----------|
+| 3 Observe | Raw CSV + telemetry | Data quality ≥ 95 % |
+| 6 Measure | Ψ, Ω, S = Ψ · Ω | S ≥ 0.90 |
+| 9 Test | H₀ vs H₁ vs baseline | p < 0.05, CI_low > 0.50 |
+| 12 Feedback | Update limits or park in B_n | No silent deletion |
+
+## Power Chain (model)
+
+| Stage | Power | Status |
+|-------|-------|--------|
+| Torus | 104.0 kW | Model |
+| AMB Bridge | 102.5 kW | Model |
+| Output Shaft | 100.0 kW | Target |
+| Auxiliaries | 2–3 kW | Estimate |
+
+Total system efficiency target 86–87 % requires documented P_in,total. Currently [B2].
 
 ## Files
-- `docs/agent.md` – Formulas and mechanics reference
-- `docs/Ball_Toroid_Physics_Summary.md` – Physics summary
-- `docs/Ball_Toroid_Full_Physics_Spec_v1.2.3-OHW.md` – Full specification
-- `docs/Media_Description.md` – Media notes
-- `skills/mechanical-ideas/` – Concept capture skill
-- `tools/verify_bench_csv.py` – Bench log verification
 
-## Notes
-These visualizations are generative concept aids. They do not replace CAD, FEM, or bench measurement.
+- `docs/agent.md` — Formulas and quick reference
+- `docs/Ball_Toroid_Full_Physics_Spec_v1.2.3-OHW.md` — Full physics specification
+- `docs/Ball_Toroid_Physics_Summary.md` — Summary
+- `tools/verify_bench_csv.py` — Bench log verification
+- `firmware/` — Cold-rig control
+- `skills/mechanical-ideas/` — Concept capture
+
+## Next Gate
+
+1. Lock track conformity k_c and run Hertz FEM
+2. Define χ₁₇₆₆ mathematically in code
+3. Measure P_in,total on cold bench
+4. Update B_n log
+
+---
+
+Visualizations are generative concept aids. They do not replace CAD, FEM, or bench measurement.
