@@ -1,0 +1,8 @@
+{
+  "skill": "mechanical-ideas",
+  "test_cases": [
+    {"input": "document this gear ratio", "should_trigger": true},
+    {"input": "new mechanical idea for the torus", "should_trigger": true},
+    {"input": "what is the weather", "should_trigger": false}
+  ]
+}

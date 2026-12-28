@@ -1,0 +1,8 @@
+{
+  "skill": "mechanical-ideas",
+  "test_cases": [
+    {"name": "document_gear", "input": "Document the 21/13 Fibonacci gear for the Ball-Toroid", "assertions": ["produces parameter table", "saves or references file"]},
+    {"name": "new_idea", "input": "I have an idea for a magnetic vortex assist on the balls", "assertions": ["extracts parameters", "maps to structure"]},
+    {"name": "blueprint", "input": "Make an English blueprint for the current engine", "assertions": ["outputs structured sections"]}
+  ]
+}
