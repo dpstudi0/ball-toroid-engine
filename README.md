@@ -4,6 +4,9 @@ Open-hardware Ball-Toroid engine with magnetic bridge, Fibonacci gear, and vacuu
 
 ![Concept cutaway – magnetic field and contact zones](docs/media/cutaway-field.jpg)
 ![Concept cutaway – vacuum and AMB zones](docs/media/cutaway-zones.jpg)
+![Hertzian contact zones](docs/media/hertz-contact.jpg)
+![Vacuum mantle and AMB](docs/media/vacuum-amb.jpg)
+![Fibonacci planetary gear](docs/media/fibonacci-gear.jpg)
 
 ## Key Specifications
 - 8 × 60 mm spherical pistons
@@ -29,6 +32,9 @@ Dry-sump style housing maintains 0.50–0.55 bar absolute in the gear and bearin
 ### Fibonacci Planetary Gear
 Sun 21 / planets 13 / ring 34 gives ratio ≈ 1.615. Output shaft runs at ≈ 2786 rpm for 4500 rpm ball speed. Approximates golden-ratio load distribution. Output torque ≈ 343 Nm.
 
+### Hertz Contact
+Rainbow pressure ellipses show peak contact stress between ball and track. Lower conformity and AMB unloading reduce peak pressure.
+
 ### Control & Evaluation
 - Vacuum: RPM_ON = 3000, RPM_OFF = 2800
 - Fault mask (6 bits): gap, current, temperature, pressure, vibration, χ₁₇₆₆
@@ -46,11 +52,16 @@ Auxiliaries (vacuum + cooling) add 2–3 kW. Total system efficiency target 86�
 ## Media
 - Field cutaway: `docs/media/cutaway-field.jpg`
 - Zone cutaway: `docs/media/cutaway-zones.jpg`
+- Hertz contact: `docs/media/hertz-contact.jpg`
+- Vacuum + AMB: `docs/media/vacuum-amb.jpg`
+- Fibonacci gear: `docs/media/fibonacci-gear.jpg`
 - Slow-motion: `docs/media/zFnvb.mp4`
 - 4× speed: `docs/media/RPeJp.mp4`
 
 ## Files
+- `docs/agent.md` – Formulas and mechanics reference
 - `docs/Ball_Toroid_Physics_Summary.md` – Physics summary
+- `docs/Ball_Toroid_Full_Physics_Spec_v1.2.3-OHW.md` – Full specification
 - `docs/Media_Description.md` – Media notes
 - `skills/mechanical-ideas/` – Concept capture skill
 - `tools/verify_bench_csv.py` – Bench log verification
