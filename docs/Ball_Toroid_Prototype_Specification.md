@@ -1,0 +1,1 @@
+Prototype specification from workspace
