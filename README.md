@@ -3,6 +3,8 @@
 Open-hardware toroidal engine with spherical pistons, magnetic bridge, Fibonacci planetary gear, and vacuum mantle.  
 **Rev. v1.2.3-OHW** | CERN-OHL-S v2 / MIT / CC-BY-SA 4.0
 
+**Status:** Concept + cold-rig control. No load-tested hardware yet.
+
 ```
         8 × Ø60 mm Si₃N₄
        ┌────────────────────┐
@@ -63,6 +65,28 @@ RPM_OFF = 2800
 - Hard trip on raw gap_raw_mm < 0.30 mm
 - Fault mask (6 bits): GAP_LOW, I_PEAK_HIGH, T_COIL_HIGH, P_MANTEL_HI, VIB_HIGH, CHI_1766
 - CSV logging every cycle
+
+## Verification
+
+```bash
+python tools/verify_bench_csv.py sim_log_v123.csv
+python tools/verify_bench_csv.py bank_run_01.csv > report.txt
+```
+
+Checks hysteresis, hard-trip on raw gap, fault bitmask, and trapezoidal energy integration. Requires `gap_raw_mm` and `P_in_total_kW` for full checks.
+
+## Bill of Materials (prototype, indicative)
+
+| Item | Qty | Notes |
+|------|-----|-------|
+| Si₃N₄ ball Ø60 mm | 8 | Grade 5 or better |
+| Toroidal track segments | 1 set | Conformity k_c to be locked |
+| Planetary gear set 21/13 | 1 | Profile shift on 13T |
+| AMB coil set | 1 | 0.40–0.60 mm gap |
+| Vacuum pump | 1 | 0.25–0.45 kW, demand-controlled |
+| Pressure transducer | 2 | Mantle + relief |
+| Cold-rig controller | 1 | ESP32 / Arduino compatible |
+| Touchdown bearings | 2 | 0.25 mm clearance |
 
 ## 3 → 6 → 9 → 12 Evaluation
 
